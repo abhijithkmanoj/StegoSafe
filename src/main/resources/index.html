@@ -1,0 +1,40 @@
+<!-- <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Stego-Magic</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 50px auto; line-height: 1.6; background: #f4f4f4; }
+        .container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        section { border-bottom: 1px solid #ddd; padding: 20px 0; }
+        h2 { color: #333; }
+        button { background: #007bff; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 4px; }
+        .result { background: #e9ecef; padding: 15px; border-radius: 4px; margin-top: 10px; font-weight: bold; color: #28a745; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📷 Image Steganography</h1>
+
+    <section>
+        <h2>Hide a Message</h2>
+        <form action="/encode" method="post" enctype="multipart/form-data">
+            <p>Select Image: <input type="file" name="image" accept="image/png" required></p>
+            <p>Secret Message: <input type="text" name="message" placeholder="Enter secret here..." required></p>
+            <button type="submit">Encode & Download</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>Reveal a Message</h2>
+        <form action="/decode" method="post" enctype="multipart/form-data">
+            <p>Upload Stego-Image: <input type="file" name="image" accept="image/png" required></p>
+            <button type="submit">Decode Message</button>
+        </form>
+
+        <div th:if="${decodedMessage}" class="result">
+            Hidden Message: <span th:text="${decodedMessage}"></span>
+        </div>
+    </section>
+</div>
+</body>
+</html> -->
