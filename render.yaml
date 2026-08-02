@@ -8,7 +8,7 @@
 #   Option B (manual):  Render dashboard → "New +" → "Web Service" → connect
 #       repo, then set exactly these values:
 #         - Runtime:            Java (auto-detected)
-#         - Build Command:      ./mvnw clean package -DskipTests
+#         - Build Command:      sh ./mvnw clean package -DskipTests
 #         - Start Command:      java -jar target/*.jar
 #         - Instance Type:      Free
 #         - Health Check Path:  /
@@ -18,7 +18,10 @@ services:
     name: stegosafe
     runtime: java
     plan: free
-    buildCommand: ./mvnw clean package -DskipTests
+    # Note: `sh ./mvnw` (not `./mvnw`) — works even if the executable bit is
+    # lost on commit from a Windows machine, avoiding "Permission denied" on
+    # Render's Linux builder.
+    buildCommand: sh ./mvnw clean package -DskipTests
     startCommand: java -jar target/*.jar
     healthCheckPath: /
     autoDeploy: true
